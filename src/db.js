@@ -1,6 +1,6 @@
 require('dotenv').config();
 const { Pool } = require('pg');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL }  // Neon: direct connection (SET search_path breaks on pooler));
 
 // Shared (public) schema: tenants + users
 async function init() {
