@@ -31,3 +31,11 @@ curl -X POST localhost:3000/auth/register-tenant -H "Content-Type: application/j
 curl -X POST localhost:3000/seller/products -H "Authorization: Bearer <TOKEN>" -H "Content-Type: application/json" -d '{"name":"Mouse","price":1500,"stock":10}'
 curl localhost:3000/shops/techhub/products
 ```
+
+## Security hardening (Assignment 4)
+- `helmet()` adds security headers and removes `X-Powered-By`.
+- `zod` schemas validate every body (`src/security.js`); invalid input returns 400, unknown fields are rejected.
+- `express-rate-limit`: 5 login attempts per 15 minutes per IP (429 afterwards).
+- Server refuses to start unless `JWT_SECRET` is 32+ random characters.
+- Errors are logged on the server; clients get a generic message.
+- Deploy on Vercel: set `DATABASE_URL` (direct, non-pooled Postgres URL) and `JWT_SECRET` in project settings.
